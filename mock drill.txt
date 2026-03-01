@@ -1,0 +1,80 @@
+a company gives me a java app.
+i must build it, scan it, store artifacts, containerize it, deploy to k8s, provision infra with terraform, configure with ansible, monitor with prometheus.
+fully automated using jenkins.
+
+9 – 9
+
+1 — environment reset
+
+launch fresh ec2 (or reset vm)
+install: git, java, maven, docker, jenkins, sonarqube, nexus, kubectl, minikube (or k3s), terraform, ansible
+
+2 — complete ci/cd pipeline build
+
+step 1 – git
+create new repo + add sample spring boot app + create feature branch + merge via pr style
+(imp. concepts — rebase vs merge, git reset vs revert, stash vs cherry-pick)
+
+step 2 – maven
+mvn clean install
+(imp. concepts — pom.xml structure, lifecycle phases, dependency scope)
+break the build intentionally → fix it.
+
+step 3 – sonarqube
+run static code analysis
+fix at least 1 issue daily
+(imp. concepts — quality gates, code smells, technical debt)
+
+step 4 – nexus
+upload artifact (jar)
+(imp. concepts — snapshot vs release, hosted vs proxy repo)
+
+step 5 – docker
+write dockerfile manually + build image + tag properly + push to dockerhub
+break it intentionally: wrong port, missing entrypoint, wrong base image
+fix it.
+
+3 — kubernetes deployment
+
+use minikube or ec2 k8s cluster.
+create manually: deployment yaml, service yaml, configmap, secret
+then: rolling update, rollback, scale replicas, check logs, exec into pod, simulate crash
+
+be fluent with:
+kubectl get all
+kubectl describe
+kubectl logs
+kubectl exec
+kubectl rollout undo
+
+(imp. concepts — pod lifecycle, liveness vs readiness probe, hpa concept, nodeport vs clusterip)
+
+4 — terraform + ansible
+
+terraform
+write ec2 provisioning script + (create vpc + subnet) + destroy infra
+(imp. concepts — state file, backend, plan vs apply, taint)
+
+ansible
+write playbook to: install docker + start service + use inventory file + run ad-hoc command
+(imp. concepts — idempotency, handlers, roles)
+
+5 — prometheus monitoring
+
+install prometheus + add target + check metrics
+(imp. concepts — exporters, scraping, alertmanager concept, how monitoring works internally, pull vs push model)
+
+mock drill rules (very important)
+
+1. no google during drill(if stuck, check docs)
+
+2. break things on purpose
+eg. delete pod, kill docker container, corrupt pipeline, change port, debug everything.
+
+3. record yourself
+eg. 
+“how does jenkins trigger deployment?”
+“how does kubernetes know new image exists?”
+“how does terraform track infra?”
+
+daily master flow: code → git → jenkins → maven → sonar → nexus → docker → dockerhub → kubernetes → terraform → ansible → prometheus
